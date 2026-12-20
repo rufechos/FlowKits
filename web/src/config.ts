@@ -18,3 +18,7 @@ export const leadFormUrl: Record<Lang, string> = {
 export const supportEmail: string = import.meta.env.PUBLIC_SUPPORT_EMAIL ?? '';
 
 export const brand = 'FlowKits';
+
+// Polar customer portal, where buyers sign in with their email and download their files.
+// Sandbox: https://sandbox.polar.sh/flowkits/portal · Production: https://polar.sh/flowkits/portal
+export const portalUrl: string = import.meta.env.PUBLIC_PORTAL_URL || 'https://sandbox.polar.sh/flowkits/portal';

@@ -1,21 +1,149 @@
 ---
 import Base from '../layouts/Base.astro';
-import { brand, type Lang } from '../config';
+import { brand, portalUrl, supportEmail, type Lang } from '../config';
 import { t } from '../i18n';
 
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const c = t(lang);
+const k = c.thanks;
 ---
-<Base lang={lang} title={`${c.thanks.title} · ${brand}`} description={c.thanks.lead} locale={c.locale} noindex>
-  <main class="wrap thanks">
-    <h1>{c.thanks.title}</h1>
-    <p class="muted">{c.thanks.lead}</p>
-    <ol>{c.thanks.steps.map((s) => <li>{s}</li>)}</ol>
-    <p><a href={c.path}>{c.thanks.back}</a></p>
+<Base lang={lang} title={`${k.meta} · ${brand}`} description={k.lead} locale={c.locale} noindex>
+  <header class="top">
+    <div class="wrap bar">
+      <a class="logo" href={c.path}><img src="/favicon.svg" alt="" width="28" height="28" />{brand}</a>
+      <a class="back" href={c.path}>{k.back}</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="confirm">
+      <div class="wrap confirm-grid">
+        <div>
+          <span class="stamp" aria-hidden="true">{k.stamp}</span>
+          <h1>{k.title}</h1>
+          <p class="lead">{k.lead}</p>
+          <a class="btn btn-lg" href={portalUrl}>
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 4v11m0 0-4.5-4.5M12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            {k.portal}
+          </a>
+          <p class="portal-note">{k.portalNote}</p>
+        </div>
+
+        <figure class="zip">
+          <figcaption>{k.treeTitle}</figcaption>
+          <ul class="tree">
+            <li class="root">{k.treeRoot}</li>
+            {k.tree.map((f, i) => (
+              <li class:list={[{ first: i === 0 }]}>
+                <span class="path">{f.path}</span>
+                {f.note && <span class="note">{f.note}</span>}
+              </li>
+            ))}
+          </ul>
+        </figure>
+      </div>
+    </section>
+
+    <section class="plan">
+      <div class="wrap">
+        <h2>{k.planTitle}</h2>
+        <ol class="steps">
+          {k.plan.map((s, i) => (
+            <li>
+              <span class="n" aria-hidden="true">{i + 1}</span>
+              <div>
+                <h3>{s.h}</h3>
+                <p>{s.p}</p>
+              </div>
+              <span class="time">{s.time}</span>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="help">
+      <div class="wrap help-grid">
+        <h2>{k.helpTitle}</h2>
+        <div>
+          <ul>{k.help.map((h) => <li>{h}</li>)}</ul>
+          {supportEmail && <p>{k.contact} <a href={`mailto:${supportEmail}`}>{supportEmail}</a>.</p>}
+        </div>
+      </div>
+    </section>
   </main>
+
+  <footer>
+    <div class="wrap foot">
+      <p class="muted">{c.footer.tagline}</p>
+      <p><a href={c.footer.privacyPath}>{c.footer.privacy}</a></p>
+    </div>
+  </footer>
 </Base>
+
 <style>
-  .thanks { max-width: 680px; padding-top: 96px; padding-bottom: 96px; }
-  ol li { margin: 8px 0; }
+  .top { border-bottom: 1px solid var(--line); }
+  .bar { display: flex; align-items: center; justify-content: space-between; height: 64px; gap: 16px; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.125rem; letter-spacing: -0.02em; color: var(--ink); text-decoration: none; }
+  .back { color: var(--muted); font-size: 0.95rem; }
+
+  section { padding: clamp(56px, 8vw, 96px) 0; }
+  .confirm-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: clamp(32px, 6vw, 80px); align-items: center; }
+  .stamp {
+    display: inline-block; margin-bottom: 26px; padding: 6px 16px;
+    border: 3px double var(--green); border-radius: 8px; color: var(--green);
+    font-weight: 800; font-size: 1.05rem; letter-spacing: 0.04em; text-transform: uppercase;
+    transform: rotate(-6deg);
+    animation: stamp 0.42s cubic-bezier(0.2, 0.9, 0.3, 1.25) 0.25s both;
+  }
+  @keyframes stamp {
+    from { opacity: 0; transform: rotate(-14deg) scale(1.9); }
+    to { opacity: 1; transform: rotate(-6deg) scale(1); }
+  }
+  @media (prefers-reduced-motion: reduce) { .stamp { animation: none; } }
+  h1 { max-width: 16ch; }
+  .lead { font-size: 1.2rem; color: var(--muted); max-width: 52ch; margin-bottom: 28px; }
+  .btn-lg { min-height: 58px; padding: 16px 30px; font-size: 1.125rem; box-shadow: 0 1px 0 var(--green-deep), 0 10px 24px -12px rgb(20 108 74 / 0.7); }
+  .portal-note { margin-top: 14px; font-size: 0.93rem; color: var(--muted); max-width: 46ch; }
+
+  .zip { margin: 0; background: var(--sheet); border-radius: 20px; padding: 24px 26px; box-shadow: 0 1px 2px rgb(22 32 43 / 0.08), 0 18px 40px -24px rgb(22 32 43 / 0.45); }
+  .zip figcaption { font-weight: 700; margin-bottom: 14px; }
+  .tree { list-style: none; margin: 0; padding: 0; font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; font-size: 0.88rem; }
+  .tree li { display: flex; justify-content: space-between; gap: 12px; padding: 5px 0 5px 22px; position: relative; border-left: 1px solid var(--line); margin-left: 6px; }
+  .tree li::before { content: ''; position: absolute; left: 0; top: 50%; width: 14px; border-top: 1px solid var(--line); }
+  .tree .root { border-left: 0; padding-left: 0; margin-left: 0; font-weight: 700; }
+  .tree .root::before { display: none; }
+  .tree .first { font-weight: 700; color: var(--green); }
+  .note { font-family: var(--sans); color: var(--muted); font-size: 0.85rem; white-space: nowrap; }
+  .first .note { color: var(--green); background: var(--green-tint); padding: 0 8px; border-radius: 999px; }
+
+  .plan { background: var(--sheet); }
+  .steps { list-style: none; padding: 0; margin: 36px 0 0; border-top: 1px solid var(--ink); max-width: 900px; }
+  .steps li { display: grid; grid-template-columns: 3rem 1fr auto; gap: 16px; align-items: baseline; padding: 22px 0; border-bottom: 1px solid var(--line); }
+  .n { font-size: 1.9rem; font-weight: 800; color: var(--green); line-height: 1; font-variant-numeric: tabular-nums; }
+  .steps h3 { margin-bottom: 4px; }
+  .steps p { margin: 0; color: var(--muted); max-width: 60ch; }
+  .time { font-weight: 650; font-size: 0.9rem; color: var(--ink); background: #fff3c2; padding: 2px 10px; border-radius: 999px; white-space: nowrap; font-variant-numeric: tabular-nums; }
+
+  .help-grid { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 40px; }
+  .help ul { margin: 0 0 16px; padding-left: 1.1em; }
+  .help li { margin: 8px 0; }
+
+  footer { padding: 40px 0 48px; border-top: 1px solid var(--line); font-size: 0.95rem; }
+  .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+  .foot p { margin: 0; }
+
+  @media (max-width: 860px) {
+    .confirm-grid, .help-grid { grid-template-columns: 1fr; }
+    .help-grid { gap: 12px; }
+  }
+  @media (max-width: 560px) {
+    .btn-lg { width: 100%; }
+    .steps li { grid-template-columns: 2.2rem 1fr; }
+    .time { grid-column: 2; justify-self: start; }
+    .zip { padding: 20px 18px; }
+    .note:not(.first .note) { display: none; }
+    .first .note { display: inline; }
+  }
 </style>
