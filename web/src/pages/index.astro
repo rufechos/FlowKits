@@ -1,0 +1,21 @@
+---
+// Root: send visitors to their language. Crawlers get both links and hreflang.
+import Base from '../layouts/Base.astro';
+import { brand } from '../config';
+---
+<Base lang="en" title={`${brand} — AI Operations OS`} description="Claude workflows for small business operations, in English and Spanish." locale="en_US" noindex>
+  <main class="wrap pick">
+    <h1>{brand}</h1>
+    <p><a class="btn" href="/en/" hreflang="en">English</a> <a class="btn" href="/es/" hreflang="es" lang="es">Español</a></p>
+  </main>
+  <script is:inline>
+    (function () {
+      var l = (navigator.language || 'en').toLowerCase();
+      location.replace(l.indexOf('es') === 0 ? '/es/' : '/en/');
+    })();
+  </script>
+</Base>
+<style>
+  .pick { padding-top: 120px; text-align: center; }
+  .pick .btn { margin: 6px; }
+</style>

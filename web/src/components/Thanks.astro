@@ -1,0 +1,21 @@
+---
+import Base from '../layouts/Base.astro';
+import { brand, type Lang } from '../config';
+import { t } from '../i18n';
+
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = t(lang);
+---
+<Base lang={lang} title={`${c.thanks.title} · ${brand}`} description={c.thanks.lead} locale={c.locale} noindex>
+  <main class="wrap thanks">
+    <h1>{c.thanks.title}</h1>
+    <p class="muted">{c.thanks.lead}</p>
+    <ol>{c.thanks.steps.map((s) => <li>{s}</li>)}</ol>
+    <p><a href={c.path}>{c.thanks.back}</a></p>
+  </main>
+</Base>
+<style>
+  .thanks { max-width: 680px; padding-top: 96px; padding-bottom: 96px; }
+  ol li { margin: 8px 0; }
+</style>
