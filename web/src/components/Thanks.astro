@@ -45,7 +45,7 @@ const k = c.thanks;
       </div>
     </section>
 
-    <section class="plan">
+    <section class="plan xcard">
       <div class="wrap">
         <h2>{k.planTitle}</h2>
         <ol class="steps">
@@ -63,7 +63,7 @@ const k = c.thanks;
       </div>
     </section>
 
-    <section class="help">
+    <section class="help xcard">
       <div class="wrap help-grid">
         <h2>{k.helpTitle}</h2>
         <div>
@@ -126,11 +126,12 @@ const k = c.thanks;
   .steps p { margin: 0; color: var(--muted); max-width: 60ch; }
   .time { font-weight: 650; font-size: 0.9rem; color: var(--ink); background: #fff3c2; padding: 2px 10px; border-radius: 999px; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
+  .help { background: var(--green-tint); }
   .help-grid { display: grid; grid-template-columns: minmax(0, 0.7fr) minmax(0, 1.3fr); gap: 40px; }
   .help ul { margin: 0 0 16px; padding-left: 1.1em; }
   .help li { margin: 8px 0; }
 
-  footer { padding: 40px 0 48px; border-top: 1px solid var(--line); font-size: 0.95rem; }
+  footer { padding: 40px 0 48px; font-size: 0.95rem; }
   .foot { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
   .foot p { margin: 0; }
 

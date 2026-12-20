@@ -44,6 +44,30 @@ const abs = (p: string) => new URL(p, Astro.site).href;
   </head>
   <body>
     <slot />
+    <script>
+      // Expanding cards: each .xcard starts inset with rounded corners and grows to full width
+      // as its top edge travels up the viewport. --p goes from 0 (just entering) to 1 (expanded).
+      const cards = Array.from(document.querySelectorAll<HTMLElement>('.xcard'));
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let queued = false;
+      const update = () => {
+        queued = false;
+        const vh = window.innerHeight;
+        for (const card of cards) {
+          const top = card.getBoundingClientRect().top;
+          const p = still.matches ? 1 : Math.min(1, Math.max(0, (vh - top) / (vh * 0.9)));
+          card.style.setProperty('--p', p.toFixed(3));
+        }
+      };
+      const request = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+      if (cards.length) {
+        document.documentElement.classList.add('xcards');
+        update();
+        window.addEventListener('scroll', request, { passive: true });
+        window.addEventListener('resize', request);
+        still.addEventListener('change', request);
+      }
+    </script>
   </body>
 </html>
 
@@ -108,5 +132,19 @@ const abs = (p: string) => new URL(p, Astro.site).href;
   }
   .btn[aria-disabled='true'] { background: #8b949e; cursor: default; }
   .muted { color: var(--muted); }
+
+  /* Expanding cards (see the script in <body>). Without JS --p stays 1, so sections show full width. */
+  :root { --xinset: clamp(12px, 8vw, 128px); --xradius: 40px; }
+  .xcard {
+    --p: 1;
+    position: relative;
+    clip-path: inset(0 calc((1 - var(--p)) * var(--xinset)) round calc((1 - var(--p)) * var(--xradius)));
+  }
+  .xcard > .wrap { transform: translateY(calc((1 - var(--p)) * 28px)); }
+  /* On phones the inset stays smaller than the side padding, so text is never clipped. */
+  @media (max-width: 640px) {
+    :root { --xinset: 14px; --xradius: 28px; }
+    .xcard > .wrap { padding: 0 26px; }
+  }
   .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
