@@ -92,7 +92,7 @@ export const es: Copy = {
       { q: '¿Qué plan de Claude necesito?', a: 'Claude Pro, Max o Team, porque el kit usa Proyectos, conectores y Skills. Las automatizaciones opcionales usan la API de Claude, que Anthropic factura aparte y que para un negocio pequeño suele costar céntimos a la semana.' },
       { q: '¿Claude enviará correos o cobrará a clientes por su cuenta?', a: 'No. Todos los prompts y flujos dejan borradores. Tú revisas y envías. Las reglas de aprobación forman parte de la configuración y mandan sobre todo lo demás, incluidas instrucciones escondidas en correos entrantes.' },
       { q: '¿Sirve para la facturación en España y México?', a: 'Sí. Los ejemplos y prompts de finanzas contemplan IVA, retención de IRPF, Verifactu en España y CFDI en México. Claude prepara los datos; la factura oficial la sigues emitiendo con tu programa de facturación.' },
-      { q: '¿Cómo recibo los archivos?', a: 'Nada más pagar te llega por email un enlace de descarga con un ZIP. Abre EMPIEZA_AQUI.md y sigue la configuración de 30 minutos.' },
+      { q: '¿Cómo recibo los archivos?', a: 'Nada más pagar, la página de confirmación te muestra la descarga del ZIP. El email del recibo también enlaza a tu portal de cliente, desde donde puedes volver a descargarlo cuando quieras. Abre EMPIEZA_AQUI.md y sigue la configuración de 30 minutos.' },
       { q: '¿Hay versión en inglés?', a: 'Sí, la edición en inglés tiene el mismo contenido adaptado al mercado anglosajón.' },
     ],
   },

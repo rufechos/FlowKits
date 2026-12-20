@@ -92,7 +92,7 @@ export const en: Copy = {
       { q: 'Which Claude plan do I need?', a: 'Claude Pro, Max or Team, because the kit uses Projects, connectors and Skills. The optional automations call the Claude API, which is billed separately by Anthropic and usually costs cents per week for a small business.' },
       { q: 'Will Claude send emails or charge clients by itself?', a: 'No. Every prompt and workflow writes drafts. You review and send. The approval rules are part of the setup and override anything else, including instructions hidden in incoming emails.' },
       { q: 'Does it work with my tools?', a: 'The kit includes setups for Gmail, Google Drive, Calendar, Sheets, Stripe, Notion, Slack and HubSpot. The prompts also work with copy-paste from any other tool.' },
-      { q: 'How do I get the files?', a: 'Right after payment you get a download link by email with a ZIP file. Open START_HERE.md and follow the 30-minute setup.' },
+      { q: 'How do I get the files?', a: 'Right after payment the confirmation page shows your ZIP download. Your receipt email also links to your customer portal, where you can download it again at any time. Open START_HERE.md and follow the 30-minute setup.' },
       { q: 'Is there a Spanish version?', a: 'Yes. The Spanish edition is localised for Spain and Latin America (IVA, IRPF, CFDI and local examples), not machine-translated.' },
     ],
   },
