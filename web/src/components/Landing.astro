@@ -138,7 +138,7 @@ const jsonLd = [
               <input type="hidden" name="language" value={lang} />
               <button class="btn" type="submit">{c.lead.cta}</button>
             </div>
-            <p class="small muted">{c.lead.consent}</p>
+            <p class="small muted">{c.lead.consent} <a href={c.footer.privacyPath}>{c.footer.privacy}</a></p>
           </form>
         ) : (
           <p class="soon">{c.lead.soon}</p>
@@ -163,6 +163,7 @@ const jsonLd = [
     <div class="wrap">
       <p><strong>{brand}</strong> · {c.footer.tagline}</p>
       {supportEmail && <p>{c.footer.contact}: <a href={`mailto:${supportEmail}`}>{supportEmail}</a></p>}
+      <p><a href={c.footer.privacyPath}>{c.footer.privacy}</a></p>
       <p class="small muted">{c.footer.disclaimer}</p>
     </div>
   </footer>

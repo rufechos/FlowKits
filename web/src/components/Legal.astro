@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro';
+import { brand, type Lang } from '../config';
+import { t } from '../i18n';
+
+interface Props { lang: Lang; title: string; description: string; updated: string; alternates: Partial<Record<Lang, string>> }
+const { lang, title, description, updated, alternates } = Astro.props;
+const c = t(lang);
+// Placeholders in [BRACKETS] must be filled in before this page is indexed.
+const draft = true;
+---
+<Base lang={lang} title={`${title} · ${brand}`} description={description} locale={c.locale} alternates={alternates} noindex={draft}>
+  <main class="wrap legal">
+    <p><a href={c.path}>← {brand}</a></p>
+    <h1>{title}</h1>
+    <p class="muted">{updated}</p>
+    <slot />
+  </main>
+</Base>
+<style>
+  .legal { max-width: 760px; padding-top: 48px; padding-bottom: 96px; }
+  .legal :global(h2) { font-size: 1.3rem; margin-top: 2em; }
+  .legal :global(li) { margin: 6px 0; }
+  .legal :global(table) { border-collapse: collapse; width: 100%; font-size: 0.95rem; }
+  .legal :global(th), .legal :global(td) { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+</style>

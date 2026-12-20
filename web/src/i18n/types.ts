@@ -16,6 +16,6 @@ export interface Copy {
   offer: { title: string; price: string; note: string; bullets: string[]; cta: string; soon: string };
   lead: { title: string; lead: string; label: string; placeholder: string; cta: string; consent: string; soon: string };
   faq: { title: string; items: { q: string; a: string }[] };
-  footer: { tagline: string; disclaimer: string; contact: string };
+  footer: { tagline: string; disclaimer: string; contact: string; privacy: string; privacyPath: string };
   thanks: { title: string; lead: string; steps: string[]; back: string };
 }

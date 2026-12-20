@@ -99,6 +99,8 @@ export const en: Copy = {
   footer: {
     tagline: 'Claude workflows for small business operations.',
     disclaimer: 'Claude is a trademark of Anthropic. FlowKits is an independent product and is not affiliated with Anthropic.',
+    privacy: 'Privacy policy',
+    privacyPath: '/en/privacy/',
     contact: 'Contact',
   },
   thanks: {
