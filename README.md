@@ -24,3 +24,5 @@ All external links are environment variables (see `web/.env.example`). While a c
 Vercel project with **Root Directory** `web`, framework preset Astro.
 
 The paid product files are not stored in this repository.
+
+Current deployment: https://flowkits-six.vercel.app (Vercel team "Tienda digital", project `flowkits`). `SITE_URL` is set as a project environment variable.

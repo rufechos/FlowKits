@@ -3,7 +3,7 @@ import { defineConfig } from 'astro/config';
 import sitemap from '@astrojs/sitemap';
 
 // SITE_URL: the public URL of the store (custom domain once there is one).
-const site = process.env.SITE_URL || 'https://flowkits.vercel.app';
+const site = process.env.SITE_URL || 'https://flowkits-six.vercel.app';
 
 export default defineConfig({
   site,
