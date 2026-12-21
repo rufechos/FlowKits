@@ -17,7 +17,7 @@ export default defineConfig({
   integrations: [
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', es: 'es' } },
-      filter: (page) => !/\/(thank-you|gracias|privacy|privacidad)\/$/.test(page) && new URL(page).pathname !== '/',
+      filter: (page) => !/\/(thank-you|gracias|privacy|privacidad|legal|aviso-legal)\/$/.test(page) && new URL(page).pathname !== '/',
     }),
   ],
 });

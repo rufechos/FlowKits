@@ -132,6 +132,8 @@ export const es: Copy = {
     disclaimer: 'Claude es una marca de Anthropic. FlowKits es un producto independiente y no está afiliado a Anthropic.',
     privacy: 'Política de privacidad',
     privacyPath: '/es/privacidad/',
+    legal: 'Aviso legal',
+    legalPath: '/es/aviso-legal/',
     contact: 'Contacto',
   },
   thanks: {

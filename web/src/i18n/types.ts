@@ -29,7 +29,7 @@ export interface Copy {
   };
   lead: { title: string; lead: string; cta: string; file: string; href: string; note: string };
   faq: { title: string; items: { q: string; a: string }[] };
-  footer: { tagline: string; disclaimer: string; contact: string; privacy: string; privacyPath: string };
+  footer: { tagline: string; disclaimer: string; contact: string; privacy: string; privacyPath: string; legal: string; legalPath: string };
   thanks: {
     meta: string; stamp: string; title: string; lead: string; portal: string; portalNote: string;
     planTitle: string; plan: { h: string; p: string; time: string }[];
