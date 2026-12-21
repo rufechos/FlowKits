@@ -111,11 +111,10 @@ export const en: Copy = {
   lead: {
     title: "Not ready? Start with the free Solo Operator's AI Stack",
     lead: '5 plug-and-play Claude blueprints (client onboarding, inbox triage, invoice follow-up, weekly report, SEO brief), a 20-page PDF guide and an MCP connector cheat sheet.',
-    label: 'Your email',
-    placeholder: 'you@business.com',
-    cta: 'Send me the free kit',
-    consent: 'We will email you the kit and a few short tips. Unsubscribe in one click.',
-    soon: 'The free kit opens soon.',
+    cta: 'Download the free kit',
+    file: 'ZIP, 222 KB',
+    href: '/downloads/solo-operator-ai-stack-EN.zip',
+    note: 'No sign-up and no email. The download starts right away.',
   },
   faq: {
     title: 'Questions',

@@ -111,11 +111,10 @@ export const es: Copy = {
   lead: {
     title: '¿Aún no? Empieza gratis con El Stack IA del Negocio Unipersonal',
     lead: '5 plantillas para Claude listas para usar (alta de clientes, triaje de la bandeja, facturas y cobros, informe semanal y brief SEO), una guía PDF de 23 páginas y una chuleta de conectores MCP.',
-    label: 'Tu email',
-    placeholder: 'tu@negocio.com',
-    cta: 'Quiero el kit gratis',
-    consent: 'Te enviaremos el kit y algunos consejos breves. Puedes darte de baja con un clic.',
-    soon: 'El kit gratuito estará disponible muy pronto.',
+    cta: 'Descargar el kit gratis',
+    file: 'ZIP, 236 KB',
+    href: '/downloads/stack-ia-negocio-unipersonal-ES.zip',
+    note: 'Sin registro y sin email. La descarga empieza al momento.',
   },
   faq: {
     title: 'Preguntas frecuentes',

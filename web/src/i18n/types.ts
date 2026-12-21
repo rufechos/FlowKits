@@ -27,7 +27,7 @@ export interface Copy {
     title: string; lead: string; price: string; note: string; includesTitle: string; includes: string[];
     bullets: string[]; cta: string; soon: string; trust: string[]; sticky: string;
   };
-  lead: { title: string; lead: string; label: string; placeholder: string; cta: string; consent: string; soon: string };
+  lead: { title: string; lead: string; cta: string; file: string; href: string; note: string };
   faq: { title: string; items: { q: string; a: string }[] };
   footer: { tagline: string; disclaimer: string; contact: string; privacy: string; privacyPath: string };
   thanks: {
