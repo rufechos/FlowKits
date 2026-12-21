@@ -1,0 +1,14 @@
+{
+  "rewrites": [
+    {
+      "source": "/downloads/:file",
+      "destination": "https://raw.githubusercontent.com/rufechos/FlowKits/551dde3a66b9974fb10b42da0a300e184a879dbe/web/public/downloads/:file"
+    }
+  ],
+  "headers": [
+    {
+      "source": "/downloads/(.*)",
+      "headers": [{ "key": "Content-Disposition", "value": "attachment" }]
+    }
+  ]
+}

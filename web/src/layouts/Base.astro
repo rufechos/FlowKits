@@ -1,6 +1,8 @@
 ---
 import type { Lang } from '../config';
 import { brand } from '../config';
+import '@fontsource-variable/schibsted-grotesk';
+import '@fontsource-variable/newsreader';
 
 interface Props {
   lang: Lang;
@@ -30,7 +32,7 @@ const abs = (p: string) => new URL(p, Astro.site).href;
     {alternates && Object.entries(alternates).map(([l, p]) => <link rel="alternate" hreflang={l} href={abs(p!)} />)}
     {alternates?.en && <link rel="alternate" hreflang="x-default" href={abs(alternates.en)} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#1d3fb8" />
+    <meta name="theme-color" content="#f2f4f1" />
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={brand} />
     <meta property="og:title" content={title} />
@@ -42,54 +44,107 @@ const abs = (p: string) => new URL(p, Astro.site).href;
   </head>
   <body>
     <slot />
+    <script>
+      // Expanding cards: each .xcard starts inset with rounded corners and grows to full width
+      // as its top edge travels up the viewport. --p goes from 0 (just entering) to 1 (expanded).
+      const cards = Array.from(document.querySelectorAll<HTMLElement>('.xcard'));
+      const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+      let queued = false;
+      const update = () => {
+        queued = false;
+        const vh = window.innerHeight;
+        for (const card of cards) {
+          const top = card.getBoundingClientRect().top;
+          const p = still.matches ? 1 : Math.min(1, Math.max(0, (vh - top) / (vh * 0.9)));
+          card.style.setProperty('--p', p.toFixed(3));
+        }
+      };
+      const request = () => { if (!queued) { queued = true; requestAnimationFrame(update); } };
+      if (cards.length) {
+        document.documentElement.classList.add('xcards');
+        update();
+        window.addEventListener('scroll', request, { passive: true });
+        window.addEventListener('resize', request);
+        still.addEventListener('change', request);
+      }
+    </script>
   </body>
 </html>
 
 <style is:global>
   :root {
-    --ink: #14161f;
-    --muted: #4f5566;
-    --line: #e3e6ee;
-    --bg: #ffffff;
-    --soft: #f5f7fc;
-    --brand: #1d3fb8;
-    --brand-ink: #ffffff;
-    --accent: #ffb547;
-    --radius: 14px;
-    --max: 1080px;
+    /* Stationery palette: cool office paper, ink, and one green for "approved". */
+    --paper: #f2f4f1;
+    --sheet: #ffffff;
+    --ink: #16202b;
+    --muted: #556170;
+    --line: #d3dad4;
+    --green: #146c4a;
+    --green-deep: #0e5238;
+    --green-tint: #e3efe8;
+    --marker: #ffe066;
+    --max: 1160px;
+    --sans: 'Schibsted Grotesk Variable', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --serif: 'Newsreader Variable', Georgia, 'Times New Roman', serif;
     color-scheme: light;
   }
   * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; }
+  html { -webkit-text-size-adjust: 100%; scroll-behavior: smooth; scroll-padding-top: 80px; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
   body {
     margin: 0;
-    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-    font-size: 17px;
+    font-family: var(--sans);
+    font-size: 1.0625rem;
     line-height: 1.6;
     color: var(--ink);
-    background: var(--bg);
+    background: var(--paper);
+    -webkit-font-smoothing: antialiased;
   }
-  h1, h2, h3 { line-height: 1.2; letter-spacing: -0.01em; margin: 0 0 0.5em; }
-  h1 { font-size: clamp(2rem, 4.6vw, 3.1rem); }
-  h2 { font-size: clamp(1.6rem, 3.2vw, 2.2rem); }
-  h3 { font-size: 1.12rem; }
+  h1, h2, h3 { line-height: 1.12; margin: 0 0 0.5em; font-weight: 700; text-wrap: balance; }
+  h1 { font-size: clamp(2.25rem, 5.2vw, 4rem); letter-spacing: -0.03em; font-weight: 800; }
+  h2 { font-size: clamp(1.75rem, 3.4vw, 2.6rem); letter-spacing: -0.025em; }
+  h3 { font-size: 1.125rem; letter-spacing: -0.01em; }
   p { margin: 0 0 1em; }
-  a { color: var(--brand); }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+  a { color: var(--green); text-underline-offset: 0.18em; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
+  @media (max-width: 640px) { .wrap { padding: 0 18px; } }
   .btn {
-    display: inline-block;
-    padding: 14px 22px;
-    border-radius: 10px;
-    background: var(--brand);
-    color: var(--brand-ink);
-    font-weight: 650;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    min-height: 48px;
+    padding: 12px 22px;
+    border-radius: 999px;
+    background: var(--green);
+    color: #fff;
+    font: inherit;
+    font-weight: 700;
     text-decoration: none;
     border: 0;
-    font-size: 1rem;
     cursor: pointer;
+    transition: background-color 0.15s ease;
   }
-  .btn:hover { filter: brightness(1.12); }
-  .btn:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
-  .btn[aria-disabled='true'] { background: #8a91a6; cursor: default; filter: none; }
+  .btn:hover { background: var(--green-deep); }
+  .btn:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, button:focus-visible {
+    outline: 3px solid var(--ink);
+    outline-offset: 3px;
+  }
+  .btn[aria-disabled='true'] { background: #8b949e; cursor: default; }
   .muted { color: var(--muted); }
+
+  /* Expanding cards (see the script in <body>). Without JS --p stays 1, so sections show full width. */
+  :root { --xinset: clamp(12px, 8vw, 128px); --xradius: 40px; }
+  .xcard {
+    --p: 1;
+    position: relative;
+    clip-path: inset(0 calc((1 - var(--p)) * var(--xinset)) round calc((1 - var(--p)) * var(--xradius)));
+  }
+  .xcard > .wrap { transform: translateY(calc((1 - var(--p)) * 28px)); }
+  /* On phones the inset stays smaller than the side padding, so text is never clipped. */
+  @media (max-width: 640px) {
+    :root { --xinset: 14px; --xradius: 28px; }
+    .xcard > .wrap { padding: 0 26px; }
+  }
+  .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 </style>
